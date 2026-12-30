@@ -1,0 +1,30 @@
+{
+  "name": "@adorbee/webhook-security",
+  "version": "0.1.0",
+  "description": "A small, dependency-free Node.js toolkit for HMAC webhook verification, timestamp checks, and replay protection.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "webhook",
+    "hmac",
+    "security",
+    "replay-attack",
+    "nodejs"
+  ]
+}
