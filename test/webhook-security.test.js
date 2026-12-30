@@ -26,7 +26,8 @@ test("accepts a valid signed webhook once", async () => {
 });
 
 test("rejects a modified body", async () => {
-  const request = signedRequest({ rawBody: rawBody.toString("utf8") + " " });
+  const request = signedRequest();
+  request.rawBody = Buffer.from(rawBody.toString("utf8") + " ");
   assert.equal((await verifyWebhook(request)).reason, "invalid_signature");
 });
 
@@ -56,4 +57,11 @@ test("scopes replay keys by endpoint prefix", async () => {
 test("rejects a secret shorter than 32 bytes", async () => {
   const request = signedRequest({ secret: "too-short" });
   assert.equal((await verifyWebhook(request)).reason, "invalid_configuration");
+});
+
+test("fails closed when the replay store is unavailable", async () => {
+  const request = signedRequest({
+    replayStore: { async consume() { throw new Error("store unavailable"); } }
+  });
+  assert.equal((await verifyWebhook(request)).reason, "replay_store_error");
 });
