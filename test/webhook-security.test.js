@@ -55,7 +55,8 @@ test("scopes replay keys by endpoint prefix", async () => {
 });
 
 test("rejects a secret shorter than 32 bytes", async () => {
-  const request = signedRequest({ secret: "too-short" });
+  const request = signedRequest();
+  request.secret = "too-short";
   assert.equal((await verifyWebhook(request)).reason, "invalid_configuration");
 });
 
