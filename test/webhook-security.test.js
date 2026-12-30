@@ -13,10 +13,11 @@ const timestamp = String(Math.floor(Date.now() / 1000));
 
 function signedRequest(overrides = {}) {
   const values = { secret, timestamp, nonce, rawBody, ...overrides };
+  const generatedSignature = createWebhookSignature(values);
   return {
     ...values,
-    signature: createWebhookSignature(values),
-    replayStore: new InMemoryReplayStore()
+    signature: overrides.signature ?? generatedSignature,
+    replayStore: overrides.replayStore ?? new InMemoryReplayStore()
   };
 }
 
