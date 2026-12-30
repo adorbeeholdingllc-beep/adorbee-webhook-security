@@ -124,7 +124,13 @@ export async function verifyWebhook({
   // Retain the nonce for two full tolerance windows from receipt. This also
   // covers timestamps that are slightly in the future but still accepted.
   const expiresAtMs = nowMs + toleranceSeconds * 2000;
-  const firstUse = await replayStore.consume(replayKey, expiresAtMs);
+  let firstUse;
+  try {
+    firstUse = await replayStore.consume(replayKey, expiresAtMs);
+  } catch {
+    // Fail closed: never authorize a webhook when replay protection is unavailable.
+    return { valid: false, reason: "replay_store_error" };
+  }
   if (!firstUse) {
     return { valid: false, reason: "replay_detected" };
   }
